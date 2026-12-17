@@ -173,6 +173,9 @@ outputs:
       run:
         - ${{ pin_subpackage('pandera-base', exact=True) }}
         - pyspark >=3.2.0
+        # pyspark.pandas is not compatible with pandas >= 3.0 (pandas.tseries.frequencies.DateOffset
+        # was removed), and pandera.accessors.pyspark_accessor imports pyspark.pandas.
+        - pandas <3.0.0
     tests:
       - python:
           imports:
