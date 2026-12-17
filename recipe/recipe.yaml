@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: pandera
-  version: "0.34.1"
+  version: "0.37.0"
 
 recipe:
   name: pandera-suite
@@ -10,7 +10,7 @@ recipe:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: 8907a976403757c5e05a73022d4c447c74844d01c6053667b9a2ca63f26c2fa6
+  sha256: f17ab00ec42fb0fa0c970fa16b6fd900d1bbaa6f77da5f07db4d45e0860a22ab
 
 build:
   number: 0
@@ -173,6 +173,9 @@ outputs:
       run:
         - ${{ pin_subpackage('pandera-base', exact=True) }}
         - pyspark >=3.2.0
+        # pyspark.pandas is not compatible with pandas >= 3.0 (pandas.tseries.frequencies.DateOffset
+        # was removed), and pandera.accessors.pyspark_accessor imports pyspark.pandas.
+        - pandas <3.0.0
     tests:
       - python:
           imports:
@@ -244,8 +247,9 @@ outputs:
     requirements:
       run:
         - ${{ pin_subpackage('pandera-base', exact=True) }}
-        - dask
-        - distributed
+        # Prevent solver from backtracking to old dask (<2024.6.0) that imports removed numpy.compat under numpy >=2.0.
+        - dask >=2024.6.0
+        - distributed >=2024.6.0
     tests:
       - python:
           imports:
