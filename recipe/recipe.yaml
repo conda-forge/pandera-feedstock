@@ -247,8 +247,9 @@ outputs:
     requirements:
       run:
         - ${{ pin_subpackage('pandera-base', exact=True) }}
-        - dask
-        - distributed
+        # Prevent solver from backtracking to old dask (<2024.6.0) that imports removed numpy.compat under numpy >=2.0.
+        - dask >=2024.6.0
+        - distributed >=2024.6.0
     tests:
       - python:
           imports:
