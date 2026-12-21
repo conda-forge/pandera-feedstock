@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: pandera
-  version: "0.37.0"
+  version: "0.37.1"
 
 recipe:
   name: pandera-suite
@@ -10,7 +10,7 @@ recipe:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: f17ab00ec42fb0fa0c970fa16b6fd900d1bbaa6f77da5f07db4d45e0860a22ab
+  sha256: 5a3492bcbdace44ce08be260ac1deb3718ba4a77377240c173b366f57e40ceef
 
 build:
   number: 0
