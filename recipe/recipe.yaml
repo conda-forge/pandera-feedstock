@@ -13,7 +13,7 @@ source:
   sha256: 5a3492bcbdace44ce08be260ac1deb3718ba4a77377240c173b366f57e40ceef
 
 build:
-  number: 0
+  number: 1
 
 outputs:
   - package:
@@ -346,6 +346,23 @@ outputs:
             - pandera
             - pandera.api.narwhals
             - pandera.backends.narwhals
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+  - package:
+      name: pandera-decisions
+    build:
+      noarch: generic
+    requirements:
+      run:
+        - ${{ pin_subpackage('pandera', exact=True) }}
+        - typesafe-sdk
+    tests:
+      - python:
+          imports:
+            - pandera
+            - pandera.decisions
           pip_check: true
           python_version:
             - ${{ python_min }}.*
